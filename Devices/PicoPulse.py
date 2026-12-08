@@ -17,6 +17,7 @@ This module interfaces with the pico-pulse sequence synthesizer device.
 """
 
 import sys
+import logging
 from pathlib import Path
 
 if "sphinx" in sys.modules:
@@ -231,7 +232,7 @@ class PicoPulse:
         """
 
         # Indicate that the monitor has been set by the user
-        self._minotorSet = True
+        self._monitorSet = True
 
         resp = self.device.query(f"MON {target}")
         return float(resp)
